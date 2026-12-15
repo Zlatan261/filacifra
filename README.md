@@ -13,3 +13,7 @@ Los archivos fuente JS, CSS y el logotipo viven en dist. build.py regenera los d
 ## Modelo
 
 Intentos esperados = cantidad / (1 − probabilidad de fallo). Cada intento consume material, energía y desgaste completos. Mano de obra y extras se pagan una sola vez. Precio = costo / (1 − comisión − margen), redondeado hacia arriba a centavos. El unitario es orientativo. Sin impuestos ni conversión de moneda. No subir archivos ni ingresar datos personales. Una sola cotización por navegador bajo fila1. Borrar datos del sitio para eliminarla. Sin bibliotecas en producción. Las tarifas y materiales los carga el usuario.
+
+## Verificación pública
+
+[Control en GitHub Actions](https://github.com/Zlatan261/filacifra/actions/workflows/control.yml) ejecuta las pruebas locales con cada push. La ejecución manual y la de los martes a las 11:23 UTC también comparan los archivos de producción y ejecutan browser.mjs en Chrome del runner. Se comprueban dos tamaños de pantalla, validación, persistencia, portapapeles e impresión PDF con datos de ejemplo. Si cambia el origen, verificar el destino antes de ejecutar estas pruebas. GitHub puede suspender las tareas programadas después de 60 días sin actividad en repositorios públicos.
