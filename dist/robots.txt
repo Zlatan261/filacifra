@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://filacifra.santiago-serio26.chatgpt.site/sitemap.xml
