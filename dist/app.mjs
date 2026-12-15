@@ -33,7 +33,7 @@ $('copy').onclick=async()=>{
  catch{prompt(tr('Copiá el texto','Copy text'),msg)}
 }
 $('print').onclick=()=>window.print()
-$('reset').onclick=()=>{form.reset();update()}
+$('reset').onclick=()=>{HTMLFormElement.prototype.reset.call(form);update()}
 $('save').onclick=()=>{
  if(!msg){form.reportValidity();return}
  try{localStorage.setItem(key,JSON.stringify([$('currency').value,...fields.map(i=>i.value)]));$('status').textContent=tr('Guardado en este navegador','Saved in this browser');$('load').disabled=false}

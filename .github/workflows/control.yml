@@ -1,0 +1,25 @@
+name: Control
+on:
+  push:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 11 * * 2'
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: python3 build.py && git diff --exit-code dist && node test.mjs
+      - if: github.event_name != 'push'
+        run: python3 audit.py | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
