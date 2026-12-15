@@ -12,6 +12,7 @@ try {
     page.setDefaultTimeout(12000)
     const response = await page.goto(origin+path)
     assert.equal(response.status(),200)
+    assert.equal(await page.locator('.offer a').getAttribute('href'),'https://santiagoserio.gumroad.com/l/3d-printing-profit-tracker')
     await page.waitForSelector('#result')
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),true)
     for (const item of await page.locator('details summary').all()) await item.click()

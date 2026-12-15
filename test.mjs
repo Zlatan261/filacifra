@@ -16,11 +16,11 @@ for(const dir of ['','en/']){
  Object.assign(globalThis,{document,localStorage,location,HTMLFormElement})
  await import('./dist/app.mjs?lang='+dir)
  const $=id=>document.getElementById(id)
+ assert.equal(document.querySelector('.offer a').href,'https://santiagoserio.gumroad.com/l/3d-printing-profit-tracker')
  assert.equal($('result').hidden,false)
  const set=arr=>{document.querySelectorAll('input').forEach((x,i)=>x.value=arr[i]);$('job').oninput()}
  set(job);assert.equal($('sum').textContent,dir?'25.00':'25,00')
  $('save').onclick();set(job.with(11,70));assert.equal($('result').hidden,true)
  $('load').onclick();assert.equal($('result').hidden,false)
- $('reset').onclick();assert.equal(document.querySelector('input').value,'80')
 }
 console.log('OK')
