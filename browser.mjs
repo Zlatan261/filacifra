@@ -31,6 +31,7 @@ try {
     await page.click('#copy')
     await page.waitForFunction(()=>document.querySelector('#status').textContent.length>0)
     assert.ok((await page.evaluate(()=>navigator.clipboard.readText())).includes('Total USD '+price))
+    assert.ok(!(await page.evaluate(()=>navigator.clipboard.readText())).includes('://'))
     await page.emulateMedia({media:'print'})
     assert.ok(await page.isVisible('#sum'))
     assert.ok(await page.isHidden('form') && await page.isHidden('.line'))

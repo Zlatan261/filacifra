@@ -17,7 +17,7 @@ function update(){
  $('unit').textContent=money(unit)
  $('code').textContent=currency
  $('num').textContent=fields[3].value
- msg='FilaCifra · '+tr('Presupuesto','Quote')+'\n'+fields[3].value+tr(' piezas',' parts')+' · '+currency+' '+money(unit)+tr(' c/u aprox.',' each approx.')+'\nTotal '+currency+' '+money(total)+'\n'+tr('Antes de impuestos','Before taxes')+'\n'+location.origin+location.pathname
+ msg='FilaCifra · '+tr('Presupuesto','Quote')+'\n'+fields[3].value+tr(' piezas',' parts')+' · '+currency+' '+money(unit)+tr(' c/u aprox.',' each approx.')+'\nTotal '+currency+' '+money(total)+'\n'+tr('Antes de impuestos','Before taxes')
  $('error').hidden=true
  $('result').hidden=false
  }catch{
