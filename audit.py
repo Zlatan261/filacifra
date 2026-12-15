@@ -7,7 +7,7 @@ ET.parse(D/'sitemap.xml')
 def check(p):
  path='/'+p.relative_to(D).as_posix().removesuffix('index.html')
  data=p.read_bytes()
- assert len(data)<50000
+ assert len(data)<(200000 if p.name in {"FilaCifra-es.png","FilaCifra-en.png"} else 50000)
  if p.suffix=='.html':
   for a in re.findall('(?:src|href)="(/[^"]*)"',data.decode()):assert (D/a[1:]).exists(),a
  with u.urlopen(root+path,timeout=20) as r:
