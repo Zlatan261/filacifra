@@ -12,6 +12,15 @@ def check(p):
   for a in re.findall('(?:src|href)="(/[^"]*)"',data.decode()):assert (D/a[1:]).exists(),a
  with u.urlopen(root+path,timeout=20) as r:
   out=r.read()
+  if p.suffix=='.html' and out!=data:
+   # Some edge locations inject Cloudflare JS detection before </body>.
+   for script in re.findall(rb'<script\b[^>]*>.*?</script>',out,re.S|re.I):
+    if script in data:continue
+    if b'/cdn-cgi/challenge-platform/' in script:
+     print(path, 'Cloudflare JS detection',len(script))
+     out=out.replace(script,b'',1)
+    else:
+     print(path,'unexpected script',len(script),re.findall(rb'[a-zA-Z]{5,15}',script)[:12])
   print(path,r.status,r.headers['content-type'],len(out),out==data,flush=True)
   if path=='/robots.txt':print(out[:500])
   assert out==data,path
